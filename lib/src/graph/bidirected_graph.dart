@@ -8,6 +8,11 @@ class BidirectedGraph<T extends Object> extends DirectedGraph<T> {
     _symmetrize();
   }
 
+  /// Constructs an empty bi-directed graph.
+  ///
+  /// The function [comparator] is used to sort the graph vertices.
+  new empty({super.comparator}) : super.empty();
+
   /// Constructs a bidirected graph from a directed graph.
   new from(DirectedGraph<T> graph)
     : super(graph.data, comparator: graph.comparator) {

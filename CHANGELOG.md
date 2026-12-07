@@ -1,3 +1,8 @@
+## 1.3.0
+- Added the constructors `DirectedGraph.empty`,`BidirectedGraph.empty`,
+  `WeightedDirectedGraph.empty`, `WeightedDirectedMultiGraph.empty`
+  to make it easier to construct an empty graph.
+
 ## 1.2.0
 - The getter `sortedVertices`, `outDegreeMap`, and `inDegreeMap` now return
   a lazy collection.

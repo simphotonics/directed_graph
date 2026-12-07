@@ -74,6 +74,19 @@ class WeightedDirectedGraph<T extends Object, W extends Comparable<Object>>
         weightComparator: graph.weightComparator,
       );
 
+  /// Constructs an emtpy [WeightedDirectedGraph].
+  /// * [zero]: The weight of an empty path. It represents the additive
+  /// identity of the type [W].
+  /// * [summation]: The function used to sum edge weights.
+  /// * Note: [W] must extend [Comparable].
+  new empty({
+    required this.summation,
+    required this.zero,
+    Comparator<T>? comparator,
+    Comparator<W>? weightComparator,
+  }) : weightComparator = weightComparator ?? defaultWeightComparator,
+       super(comparator);
+
   /// Constructs the transitive closure of [graph].
   factory transitiveClosure(WeightedDirectedGraph<T, W> graph) =>
       WeightedDirectedGraph(

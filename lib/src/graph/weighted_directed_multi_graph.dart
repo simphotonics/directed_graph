@@ -57,6 +57,19 @@ class WeightedDirectedMultiGraph<T extends Object, W extends Comparable<Object>>
     });
   }
 
+  /// Constructs an emtpy [WeightedDirectedMultiGraph].
+  /// * [zero]: The weight of an empty path. It represents the additive
+  /// identity of the type [W].
+  /// * [summation]: The function used to sum edge weights.
+  /// * Note: [W] must extend [Comparable].
+  new empty({
+    required this.summation,
+    required this.zero,
+    Comparator<T>? comparator,
+    Comparator<W>? weightComparator,
+  }) : _weightComparator = weightComparator ?? defaultWeightComparator,
+       super(comparator);
+
   /// Constructs a shallow copy of [graph].
   new of(WeightedDirectedMultiGraph<T, W> graph)
     : this(

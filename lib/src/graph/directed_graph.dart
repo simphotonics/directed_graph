@@ -9,10 +9,8 @@ class DirectedGraph<T extends Object> extends DirectedGraphBase<T> {
   final Map<T, Set<T>> _edges = {};
 
   /// Constructs a directed graph.
-  /// * [edges]: a map of type `Map<T, Set<T>>`,
-  /// * [comparator]
-  /// : a function with typedef [Comparator] and type
-  /// parameter [T] used to sort the graph vertices.
+
+  /// The function [comparator] is used to sort the graph vertices.
   new(Map<T, Set<T>> edges, {Comparator<T>? comparator}) : super(comparator) {
     edges.forEach((vertex, connectedVertices) {
       _edges[vertex] = Set<T>.of(connectedVertices);
@@ -21,6 +19,11 @@ class DirectedGraph<T extends Object> extends DirectedGraphBase<T> {
       }
     });
   }
+
+  /// Constructs an empty directed graph.
+  ///
+  /// The function [comparator] is used to sort the graph vertices.
+  new empty({Comparator<T>? comparator}) : super(comparator);
 
   /// Constructs a directed graph from a map of weighted edges.
   new fromWeightedEdges(

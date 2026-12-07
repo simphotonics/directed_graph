@@ -17,6 +17,11 @@ class DirectedMultiGraph<T extends Object> extends DirectedGraphBase<T> {
   /// Each graph vertex corresponds to a map key.
   final Map<T, Map<T, int>> _edges = {};
 
+  /// Constructs an empty directed multi-graph.
+  ///
+  /// The function [comparator] is used to sort the graph vertices.
+  new empty({Comparator<T>? comparator}) : super(comparator);
+
   /// Constructs a directed graph with vertices of type [T]
   /// and associates each graph edge with a positive integer, the edge
   /// count.
@@ -35,9 +40,6 @@ class DirectedMultiGraph<T extends Object> extends DirectedGraphBase<T> {
       }
     });
   }
-
-  /// Constructs an emtpy [DirectedMultiGraph].
-  new empty({Comparator<T>? comparator}) : super(comparator);
 
   /// Constructs a shallow copy of [graph].
   new of(DirectedMultiGraph<T> graph, {Comparator<T>? comparator})
